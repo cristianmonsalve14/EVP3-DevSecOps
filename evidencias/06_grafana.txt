@@ -1,0 +1,59 @@
+MONITORIZACIÓN DEL ENTORNO DE PRODUCCIÓN CON GRAFANA
+
+Herramienta utilizada
+
+Grafana
+
+Objetivo
+
+Monitorear el entorno de producción para detectar posibles incidentes de seguridad y eventos operacionales en tiempo real.
+
+Implementación
+
+Grafana fue desplegado mediante Docker para facilitar su configuración y administración dentro del entorno DevSecOps.
+
+Comando utilizado
+
+docker run -d --name grafana -p 3000:3000 grafana/grafana
+
+Acceso
+
+http://localhost:3000
+
+Credenciales iniciales
+
+Usuario: admin
+Contraseña: admin
+
+Actividades realizadas
+
+- Despliegue del contenedor Grafana.
+- Verificación del acceso web.
+- Validación del dashboard inicial.
+- Preparación para integración con fuentes de datos.
+- Comprobación de funcionamiento del servicio de monitorización.
+
+Resultados obtenidos
+
+Se verificó el correcto funcionamiento de Grafana como plataforma de monitorización.
+
+Fue posible acceder al dashboard principal y validar el despliegue exitoso del servicio.
+
+Beneficios
+
+- Monitoreo continuo de sistemas.
+- Detección temprana de incidentes.
+- Observabilidad del entorno.
+- Centralización de métricas y eventos.
+- Apoyo a procesos DevSecOps.
+
+Incidentes detectados
+
+Durante la validación inicial no se detectaron incidentes críticos de seguridad.
+
+Trazabilidad
+
+Fecha: 05/12/2026
+
+Actividad:
+Implementación

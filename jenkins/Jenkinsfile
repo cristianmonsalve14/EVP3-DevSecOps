@@ -1,0 +1,43 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo 'Construcción de la aplicación'
+            }
+        }
+
+        stage('Security Review') {
+            steps {
+                echo 'Revisión de vulnerabilidades SQL Injection'
+            }
+        }
+
+        stage('Dependency Check') {
+            steps {
+                echo 'Verificación de dependencias'
+            }
+        }
+
+        stage('OWASP ZAP Scan') {
+            steps {
+                echo 'Análisis automatizado de seguridad'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Construcción de contenedor Docker'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Despliegue de aplicación'
+            }
+        }
+    }
+}

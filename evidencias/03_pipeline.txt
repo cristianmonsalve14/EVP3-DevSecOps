@@ -1,0 +1,81 @@
+PIPELINE CI/CD Y DOCKER
+
+Herramientas utilizadas
+
+- Jenkins
+- Docker
+- Docker Compose
+- GitHub
+
+Pipeline Implementado
+
+1. Build
+2. Test
+3. Deploy
+
+Estado del Pipeline
+
+SUCCESS
+
+Evidencia Docker
+
+Fecha:
+05/12/2026
+
+Comandos ejecutados:
+
+docker ps
+docker images
+docker compose version
+
+Resultados
+
+Contenedores activos:
+
+- artex-artex-1 (Running)
+- artex-postgres-1 (Running - healthy)
+
+Imágenes disponibles:
+
+- artex:local
+- postgres:16-alpine
+- hello-world
+- sundowndev/phoneinfoga
+
+Docker Compose:
+
+Version 2.40.3-3
+
+Conclusión
+
+Se verificó el correcto funcionamiento de Docker Engine y Docker Compose. Los contenedores asociados a la aplicación y la base de datos PostgreSQL se encontraban operativos, permitiendo el despliegue y ejecución de aplicaciones contenedorizadas dentro del pipeline CI/CD.
+
+Evidencia asociada:
+
+../capturas/docker_validacion.png
+
+EVIDENCIA JENKINS
+
+Fecha:
+05/12/2026
+
+Job ejecutado:
+
+jenkins-hello-world
+
+Resultados:
+
+- Jenkins operativo.
+- Job ejecutado correctamente.
+- Estado SUCCESS.
+- Pipeline funcional.
+
+Etapas del pipeline:
+
+- Build
+- Test
+- Deploy
+
+Evidencia asociada:
+
+../capturas/jenkins_success.png
