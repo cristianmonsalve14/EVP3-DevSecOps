@@ -1,0 +1,37 @@
+EVIDENCIA 5 - GESTIÓN DE DEPENDENCIAS
+
+Herramientas:
+- GitHub Dependabot.
+- pip-audit.
+
+Configuración Dependabot:
+.github/dependabot.yml
+Ecosistema: pip
+Frecuencia: semanal
+Directorio: raíz del repositorio
+
+Dependencias declaradas:
+requirements.txt
+
+Hallazgo inicial de validación:
+- Paquete: Flask
+- Versión vulnerable: 3.1.2
+- Advisory: CVE-2026-27205 / PYSEC-2026-2151 / GHSA-68rp-wp8r-4726
+- Versión corregida: Flask 3.1.3
+
+Acción correctiva:
+Se actualizó requirements.txt de Flask==3.1.2 a Flask==3.1.3.
+
+Comando:
+python -m pip_audit -r requirements.txt --format json --output evidencias/pip-audit-report.json
+
+Proceso:
+1. Inventariar paquetes.
+2. Consultar vulnerabilidades conocidas.
+3. Actualizar la versión corregida.
+4. Ejecutar build y pruebas.
+5. Ejecutar OWASP ZAP.
+6. Desplegar solo después de validación.
+
+Captura asociada:
+evidencias/capturas/dependabot_configurado.png

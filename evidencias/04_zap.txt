@@ -1,0 +1,28 @@
+EVIDENCIA 4 - OWASP ZAP
+
+Herramienta: OWASP ZAP Baseline en contenedor Docker.
+Aplicación objetivo: http://localhost:5000
+Reporte final: evidencias/zap_report.html
+
+Resultado final:
+- Controles aprobados: 67
+- Fallos nuevos: 0
+- Advertencias nuevas: 1
+- Advertencia restante: Non-Storable Content en robots.txt y sitemap.xml.
+
+Interpretación:
+La advertencia corresponde a contenido marcado con Cache-Control no-store, lo cual es una decisión segura y deliberada. No se detectaron fallos críticos ni vulnerabilidades nuevas.
+
+Mitigaciones aplicadas durante la validación:
+- X-Content-Type-Options.
+- Content-Security-Policy.
+- Permissions-Policy.
+- Cross-Origin-Resource-Policy.
+- Cross-Origin-Embedder-Policy.
+- Cross-Origin-Opener-Policy.
+- Cache-Control no-store.
+- Servidor de producción Gunicorn.
+
+Capturas:
+evidencias/capturas/zap.png
+evidencias/capturas/zap2.png

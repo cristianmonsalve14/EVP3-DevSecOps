@@ -1,0 +1,18 @@
+EVIDENCIA 2 - CÓDIGO MITIGADO
+
+Archivo: src/secure_sql_injection.py
+
+Mitigación aplicada:
+- Consulta parametrizada con marcador ?.
+- El dato del usuario se entrega como parámetro separado.
+- La base de datos interpreta el payload como dato y no como sintaxis SQL.
+
+Código corregido:
+query = "SELECT * FROM users WHERE username = ?"
+cursor.execute(query, (username,))
+
+Validación:
+Prueba automatizada que envía ' OR '1'='1 y verifica que no se retorne ningún usuario.
+
+Resultado: vulnerabilidad SQL Injection mitigada.
+Fecha: 05/12/2026

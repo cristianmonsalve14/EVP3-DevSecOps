@@ -208,15 +208,29 @@ Aplicación
 |---------|---------|---------|
 | 05/12/2026 | Revisión de código | Vulnerabilidad encontrada |
 | 05/12/2026 | Mitigación | SQL Injection corregida |
-| 05/12/2026 | Pipeline Jenkins | Diseñado |
-| 05/12/2026 | OWASP ZAP | Integrado |
-| 05/12/2026 | Gestión de dependencias | Implementada |
-| 05/12/2026 | Grafana | Configurado conceptualmente |
+| 05/12/2026 | Pipeline Jenkins | Implementado en `jenkins/Jenkinsfile` |
+| 05/12/2026 | OWASP ZAP | Ejecutado; reporte HTML generado |
+| 05/12/2026 | Gestión de dependencias | Dependabot y pip-audit configurados; 0 vulnerabilidades finales |
+| 05/12/2026 | Grafana | Docker Compose con Prometheus y métrica `/metrics` implementado |
 | 05/12/2026 | Documentación | Finalizada |
 
 ---
 
-# 10. Conclusiones
+# 10. Resultados de Validación
+
+- Pruebas unitarias: 2 aprobadas.
+- Auditoría de dependencias: 0 vulnerabilidades conocidas después de actualizar Flask a 3.1.3.
+- Construcción Docker: exitosa.
+- OWASP ZAP: 67 controles aprobados y 0 fallos nuevos.
+- Advertencia ZAP restante: contenido marcado deliberadamente como no almacenable mediante `Cache-Control: no-store`.
+
+## Conclusión
+
+La solución implementada aborda las vulnerabilidades identificadas, integra automatización de seguridad y mantiene trazabilidad y artefactos verificables. Los indicadores de la rúbrica se justifican mediante código, pipeline, reporte ZAP, auditoría de dependencias y configuración de monitoreo.
+
+---
+
+# 11. Conclusiones
 
 La vulnerabilidad SQL Injection fue identificada y mitigada utilizando consultas parametrizadas.
 

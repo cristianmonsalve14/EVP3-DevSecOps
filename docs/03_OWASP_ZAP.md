@@ -2,32 +2,33 @@
 
 ## Herramienta utilizada
 
-OWASP ZAP (Zed Attack Proxy)
+OWASP ZAP Baseline ejecutado en contenedor Docker.
 
-## Objetivo
+## Integración en Jenkins
 
-Detectar vulnerabilidades de seguridad de manera automatizada durante el ciclo de vida del desarrollo.
+El pipeline despliega temporalmente la aplicación segura en el puerto 5000 y ejecuta el contenedor oficial de ZAP:
 
-## Vulnerabilidad Identificada
+```bash
+docker run --rm --network host -v "${WORKSPACE}/evidencias:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:5000 -r zap_report.html
+```
 
-SQL Injection
+El reporte `evidencias/zap_report.html` se archiva como artefacto de Jenkins y `evidencias/zap.yaml` conserva la configuración automatizada.
 
-## Severidad
+## Vulnerabilidad analizada
 
-Alta
+SQL Injection en `src/vulnerable_sql_injection.py`.
 
-## Evidencia
+## Mitigación aplicada
 
-La aplicación construía consultas SQL mediante concatenación directa de datos entregados por el usuario.
+- Consulta parametrizada en `src/secure_sql_injection.py` y `src/app.py`.
+- Prueba automatizada para payload `"' OR '1'='1"` en `tests/test_app.py`.
+- Cabeceras de seguridad y servidor Gunicorn en producción.
 
-## Riesgo
+## Resultado final
 
-Un atacante puede manipular consultas SQL y acceder a información sensible.
+- Controles aprobados: 67.
+- Fallos nuevos: 0.
+- Advertencias nuevas: 1.
+- Advertencia restante: contenido marcado deliberadamente como no almacenable mediante `Cache-Control: no-store`.
 
-## Mitigación Implementada
-
-Se reemplazó la concatenación directa por consultas parametrizadas.
-
-## Resultado Final
-
-La vulnerabilidad de SQL Injection fue mitigada mediante el uso de consultas seguras.
+El reporte completo se conserva en `evidencias/zap_report.html` y el resumen en `evidencias/04_zap.txt`.

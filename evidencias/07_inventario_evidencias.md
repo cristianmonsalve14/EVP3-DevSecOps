@@ -1,55 +1,21 @@
 # Inventario de Evidencias
 
-## Evidencia 1
+| ID | Evidencia | Archivo o ubicación | Estado |
+|---|---|---|---|
+| 1 | Código vulnerable | `evidencias/01_codigo_vulnerable.txt`, `src/vulnerable_sql_injection.py` | Disponible |
+| 2 | Código mitigado | `evidencias/02_codigo_mitigado.txt`, `src/secure_sql_injection.py`, `src/app.py` | Disponible |
+| 3 | Pipeline Jenkins y Docker | `evidencias/03_pipeline.txt`, `jenkins/Jenkinsfile`, `docker/Dockerfile`, `docker-compose.yml` | Disponible |
+| 4 | OWASP ZAP | `evidencias/04_zap.txt`, `evidencias/zap_report.html`, `evidencias/zap.yaml` | Disponible; ejecución real generada |
+| 5 | Gestión de dependencias | `.github/dependabot.yml`, `requirements.txt`, `evidencias/05_dependencias.txt`, `evidencias/pip-audit-report.json` | Disponible; 0 vulnerabilidades conocidas |
+| 6 | Monitoreo | `evidencias/06_grafana.txt`, `monitoring/prometheus.yml`, `docker-compose.yml` | Disponible |
+| 7 | Trazabilidad | `docs/06_Trazabilidad.md`, `docs/01_Informe_Final.md` | Disponible |
 
-Código vulnerable
+## Evidencias visuales disponibles
 
-Archivo:
-vulnerable_sql_injection.py
-
-Estado:
-Disponible
-
-## Evidencia 2
-
-Código corregido
-
-Archivo:
-secure_sql_injection.py
-
-Estado:
-Disponible
-
-## Evidencia 3
-
-Pipeline Jenkins
-
-Actividad:
-MONSALVE_CRISTIAN_Actividad_3.1.2_DevSecOps
-
-Estado:
-Disponible
-
-## Evidencia 4
-
-Reporte OWASP ZAP
-
-Archivo:
-ZAP_Report_Metasploitable2_Monsalve.html
-
-Estado:
-Disponible
-
-## Evidencia 5
-
-Docker
-
-Estado:
-Pendiente de captura actualizada
-
-## Evidencia 6
-
-Grafana
-
-Estado:
-Pendiente de implementación
+- `evidencias/capturas/jenkins_success.png`
+- `evidencias/capturas/docker_validacion.png`
+- `evidencias/capturas/zap.png`
+- `evidencias/capturas/zap2.png`
+- `evidencias/capturas/dependabot_configurado.png`
+- `evidencias/capturas/grafana_install.png`
+- `evidencias/capturas/grafana_dashboard.png`

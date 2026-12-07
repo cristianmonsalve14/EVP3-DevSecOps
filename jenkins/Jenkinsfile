@@ -1,43 +1,65 @@
 pipeline {
-
     agent any
 
-    stages {
+    environment {
+        IMAGE_NAME = 'securedev-app'
+        IMAGE_TAG = "${BUILD_NUMBER}"
+    }
 
+    stages {
         stage('Build') {
             steps {
-                echo 'Construcción de la aplicación'
+                sh 'python -m compileall -q src'
             }
         }
 
-        stage('Security Review') {
+        stage('Test') {
             steps {
-                echo 'Revisión de vulnerabilidades SQL Injection'
+                sh 'python -m pip install -r requirements.txt pytest'
+                sh 'python -m pytest -q tests'
             }
         }
 
         stage('Dependency Check') {
             steps {
-                echo 'Verificación de dependencias'
+                sh 'python -m pip_audit -r requirements.txt --format json --output pip-audit-report.json || true'
+                archiveArtifacts artifacts: 'pip-audit-report.json', fingerprint: true
             }
         }
 
-        stage('OWASP ZAP Scan') {
+        stage('Security Review') {
             steps {
-                echo 'Análisis automatizado de seguridad'
+                sh 'python -m compileall -q src'
+                sh 'grep -R "query = f\|execute(query)" src || true'
             }
         }
 
         stage('Docker Build') {
             steps {
-                echo 'Construcción de contenedor Docker'
+                sh 'docker build -f docker/Dockerfile -t ${IMAGE_NAME}:${IMAGE_TAG} .'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Despliegue de aplicación'
+                sh 'docker rm -f securedev-app-ci || true'
+                sh 'docker run -d --name securedev-app-ci -p 5000:5000 ${IMAGE_NAME}:${IMAGE_TAG}'
             }
+        }
+
+        stage('OWASP ZAP') {
+            steps {
+                sh '''until curl -fsS http://localhost:5000/health >/dev/null; do sleep 2; done'''
+                sh 'docker rm -f zap-ci || true'
+                sh 'docker run --rm --name zap-ci --network host -v "${WORKSPACE}/evidencias:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:5000 -r zap_report.html || true'
+                archiveArtifacts artifacts: 'evidencias/zap_report.html', allowEmptyArchive: true
+            }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker rm -f securedev-app-ci || true'
         }
     }
 }

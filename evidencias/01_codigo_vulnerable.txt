@@ -1,0 +1,17 @@
+EVIDENCIA 1 - CÓDIGO VULNERABLE
+
+Archivo: src/vulnerable_sql_injection.py
+
+Vulnerabilidad: SQL Injection
+
+Código vulnerable:
+query = f"SELECT * FROM users WHERE username = '{username}'"
+cursor.execute(query)
+
+Descripción:
+El dato ingresado por el usuario se concatena directamente dentro de la consulta SQL. Un payload como ' OR '1'='1 puede alterar la lógica de la consulta y mostrar usuarios no autorizados.
+
+Riesgo:
+Acceso no autorizado, pérdida de confidencialidad e integridad de la base de datos.
+
+Fecha de identificación: 05/12/2026

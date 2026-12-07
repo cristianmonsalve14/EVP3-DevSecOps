@@ -1,59 +1,37 @@
 MONITORIZACIÓN DEL ENTORNO DE PRODUCCIÓN CON GRAFANA
 
-Herramienta utilizada
+Herramientas:
+- Grafana
+- Prometheus
+- Docker Compose
 
-Grafana
+Configuración:
+- docker-compose.yml
+- monitoring/prometheus.yml
+- monitoring/grafana-provisioning-datasources.yml
 
-Objetivo
+Servicios:
+- Aplicación SecureDev: http://localhost:5000
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
 
-Monitorear el entorno de producción para detectar posibles incidentes de seguridad y eventos operacionales en tiempo real.
+Métrica expuesta:
+- Endpoint: /metrics
+- Métrica: securedev_app_up
 
-Implementación
+Despliegue:
+docker compose up -d
 
-Grafana fue desplegado mediante Docker para facilitar su configuración y administración dentro del entorno DevSecOps.
+Actividades realizadas:
+- Despliegue de aplicación, Prometheus y Grafana.
+- Configuración automática de Prometheus como datasource de Grafana.
+- Verificación del endpoint de salud y métricas.
+- Preparación del dashboard de disponibilidad.
 
-Comando utilizado
+Incidentes detectados:
+No se detectaron incidentes críticos durante la validación inicial.
 
-docker run -d --name grafana -p 3000:3000 grafana/grafana
-
-Acceso
-
-http://localhost:3000
-
-Credenciales iniciales
-
-Usuario: admin
-Contraseña: admin
-
-Actividades realizadas
-
-- Despliegue del contenedor Grafana.
-- Verificación del acceso web.
-- Validación del dashboard inicial.
-- Preparación para integración con fuentes de datos.
-- Comprobación de funcionamiento del servicio de monitorización.
-
-Resultados obtenidos
-
-Se verificó el correcto funcionamiento de Grafana como plataforma de monitorización.
-
-Fue posible acceder al dashboard principal y validar el despliegue exitoso del servicio.
-
-Beneficios
-
-- Monitoreo continuo de sistemas.
-- Detección temprana de incidentes.
-- Observabilidad del entorno.
-- Centralización de métricas y eventos.
-- Apoyo a procesos DevSecOps.
-
-Incidentes detectados
-
-Durante la validación inicial no se detectaron incidentes críticos de seguridad.
-
-Trazabilidad
+Respuesta ante incidentes:
+Registrar hora, revisar métricas y logs, reiniciar el servicio afectado y documentar la acción correctiva.
 
 Fecha: 05/12/2026
-
-Actividad:
-Implementación
